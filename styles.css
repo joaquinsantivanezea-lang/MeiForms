@@ -1,0 +1,232 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #000;
+    overflow: hidden;
+    font-family: "DM Sans", sans-serif;
+    color: white;
+}
+
+#container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+/* ── Input ── */
+.input-container {
+    position: fixed;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+    width: 90%;
+    max-width: 420px;
+    padding: 0 1rem;
+    opacity: 0;
+    animation: fadeInUp 0.8s ease 2.5s forwards;
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateX(-50%) translateY(12px); }
+    to   { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+
+.input-wrapper {
+    background: rgba(255, 255, 255, 0.07);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 18px;
+    padding: 0.45rem;
+    display: flex;
+    gap: 0.45rem;
+    box-shadow:
+        0 8px 32px -4px rgba(0, 0, 0, 0.4),
+        inset 0 1px 0 rgba(255,255,255,0.08);
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.input-wrapper:focus-within {
+    border-color: rgba(232, 116, 106, 0.4);
+    box-shadow:
+        0 8px 40px -4px rgba(0, 0, 0, 0.5),
+        0 0 0 3px rgba(232, 116, 106, 0.08),
+        inset 0 1px 0 rgba(255,255,255,0.08);
+}
+
+input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    padding: 0.9rem 1.1rem;
+    color: white;
+    font-size: 0.95rem;
+    font-weight: 400;
+    font-family: "DM Sans", sans-serif;
+    letter-spacing: 0.01em;
+    min-width: 0;
+}
+
+input:focus { outline: none; }
+
+input::placeholder {
+    color: rgba(255, 255, 255, 0.3);
+    font-weight: 400;
+}
+
+/* ── Button ── */
+button {
+    background: linear-gradient(145deg, #e8746a 0%, #c94f46 100%);
+    border: none;
+    padding: 0.75rem 1.4rem;
+    color: white;
+    border-radius: 13px;
+    font-weight: 600;
+    font-family: "DM Sans", sans-serif;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+    flex-shrink: 0;
+    box-shadow: 0 4px 16px -2px rgba(201, 79, 70, 0.45);
+}
+
+button:hover {
+    transform: translateY(-1px) scale(1.02);
+    box-shadow: 0 6px 24px -2px rgba(201, 79, 70, 0.6);
+    filter: brightness(1.08);
+}
+
+button:active {
+    transform: translateY(0) scale(0.98);
+    box-shadow: 0 2px 8px -1px rgba(201, 79, 70, 0.4);
+}
+
+.button-content {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+}
+
+.button-content svg {
+    width: 18px;
+    height: 18px;
+    transition: transform 0.3s ease;
+    flex-shrink: 0;
+}
+
+button:hover .button-content svg {
+    transform: scale(1.15);
+}
+
+/* ── Reset Button — OBJETIVO 3 ── */
+#resetBtn {
+    background: rgba(255, 255, 255, 0.08);
+    box-shadow: none;
+    padding: 0.75rem 0.85rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+#resetBtn:hover {
+    background: rgba(255, 255, 255, 0.14);
+    box-shadow: none;
+    filter: none;
+    transform: translateY(-1px) scale(1.02);
+}
+
+#resetBtn:hover .button-content svg {
+    transform: rotate(-45deg) scale(1.1);
+}
+
+/* ── Responsive ── */
+@media (max-width: 480px) {
+    .input-container {
+        bottom: 1.25rem;
+        padding: 0 0.75rem;
+        max-width: 360px;
+    }
+    input {
+        padding: 0.75rem 0.9rem;
+        font-size: 0.9rem;
+    }
+    button {
+        padding: 0.65rem 1rem;
+    }
+    #typeBtn .button-content span {
+        display: none;
+    }
+    #resetBtn {
+        padding: 0.65rem 0.75rem;
+    }
+}
+
+@media (max-height: 500px) and (orientation: landscape) {
+    .input-container {
+        bottom: 0.75rem;
+        max-width: 360px;
+        padding: 0 0.5rem;
+    }
+    .input-wrapper {
+        padding: 0.3rem;
+        border-radius: 12px;
+    }
+    input {
+        padding: 0.55rem 0.9rem;
+        font-size: 0.85rem;
+    }
+    button {
+        padding: 0.5rem 0.9rem;
+        border-radius: 10px;
+        font-size: 0.85rem;
+    }
+    #resetBtn {
+        padding: 0.5rem 0.65rem;
+    }
+}
+
+@media (min-width: 600px) and (max-height: 500px) and (orientation: landscape) {
+    .input-container { bottom: 1rem; max-width: 420px; }
+    input { padding: 0.65rem 1rem; }
+    #typeBtn .button-content span { display: inline; }
+}
+
+@media (min-width: 768px) and (max-width: 1024px) {
+    .input-container { max-width: 460px; bottom: 2rem; }
+}
+
+/* ── Credits ── */
+.credits {
+    position: fixed;
+    bottom: 1rem;
+    right: 1.5rem;
+    z-index: 10;
+    font-size: 0.72rem;
+    color: rgba(255, 255, 255, 0.25);
+    letter-spacing: 0.02em;
+}
+
+.credits a {
+    color: rgba(255, 255, 255, 0.4);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+.credits a:hover { color: rgba(255, 255, 255, 0.85); }
+
+@media (max-height: 500px) and (orientation: landscape) {
+    .credits { bottom: 0.5rem; right: 1rem; font-size: 0.68rem; }
+}
+
+@supports (padding-bottom: env(safe-area-inset-bottom)) {
+    .input-container {
+        bottom: calc(1.25rem + env(safe-area-inset-bottom));
+    }
+}
